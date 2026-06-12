@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RG-RST — CVI Calculator & Teaching Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Noto+Serif+Thai:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a2744; --navy-light: #243560;
+  --blue: #2563eb; --blue-light: #dbeafe; --blue-mid: #3b82f6;
+  --green: #059669; --green-light: #d1fae5;
+  --red: #dc2626; --red-light: #fee2e2;
+  --orange: #ea580c; --orange-light: #fff7ed;
+  --yellow: #ca8a04; --yellow-light: #fef9c3;
+  --purple: #7c3aed; --purple-light: #ede9fe;
+  --border: #e2e8f0; --border-dark: #cbd5e1;
+  --bg: #f1f5f9; --surface: #fff; --surface2: #f8fafc;
+  --text: #0f172a; --text-2: #475569; --text-muted: #94a3b8;
+  --radius: 10px; --radius-sm: 7px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.05);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Sarabun', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 24px 16px 80px;
+  font-size: 15px; line-height: 1.65;
+}
+.wrap { max-width: 860px; margin: 0 auto; }
+
+/* ── Header ── */
+.hdr {
+  background: var(--navy);
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 26px 32px 22px;
+  position: relative; overflow: hidden;
+}
+.hdr::before { content:''; position:absolute; top:-40px; right:-40px; width:180px; height:180px; background:rgba(255,255,255,0.04); border-radius:50%; }
+.hdr-badge {
+  display: inline-flex; align-items: center; gap:6px;
+  background: rgba(124,58,237,0.3); border: 1px solid rgba(124,58,237,0.5);
+  color: #c4b5fd; font-size:10px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; padding:3px 10px; border-radius:20px;
+  margin-bottom:10px; font-family:'DM Mono',monospace;
+}
+.hdr-title { font-family:'Noto Serif Thai',serif; font-size:21px; color:#fff; line-height:1.3; margin-bottom:4px; }
+.hdr-sub { font-size:12px; color:#94a3b8; font-family:'DM Mono',monospace; }
+
+/* ── Tabs ── */
+.tabs {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: none;
+  display: flex; overflow-x: auto;
+}
+.tab-btn {
+  flex: 1; min-width: 120px;
+  padding: 12px 8px;
+  font-family: 'Sarabun', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--text-muted);
+  background: transparent; border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer; transition: all .18s;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--text-2); background: var(--surface2); }
+.tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); background: var(--blue-light); }
+
+/* ── Panels ── */
+.panel { display: none; }
+.panel.active { display: block; }
+.panel-body {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: none;
+  padding: 28px 32px;
+}
+
+/* ── Section title ── */
+.sec-title {
+  font-size: 11px; font-weight: 700; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--text-muted);
+  font-family: 'DM Mono', monospace; margin-bottom: 14px;
+}
+.sec-divider { height:1px; background:var(--border); margin: 24px 0; }
+
+/* ── Theory boxes ── */
+.theory-card {
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 16px;
+}
+.theory-card.blue  { background: #eff6ff; border-left: 4px solid var(--blue); }
+.theory-card.purple { background: var(--purple-light); border-left: 4px solid var(--purple); }
+.theory-card.green { background: var(--green-light); border-left: 4px solid var(--green); }
+.theory-card.orange { background: var(--orange-light); border-left: 4px solid var(--orange); }
+.theory-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.theory-card.blue h3 { color: #1d4ed8; }
+.theory-card.purple h3 { color: var(--purple); }
+.theory-card.green h3 { color: #065f46; }
+.theory-card.orange h3 { color: #9a3412; }
+.theory-card p { font-size: 14px; color: var(--text-2); line-height: 1.7; }
+.theory-card ul { font-size: 14px; color: var(--text-2); padding-left: 20px; line-height: 1.8; }
+
+/* ── Formula display ── */
+.formula-block {
+  background: var(--navy);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin: 16px 0;
+  text-align: center;
+}
+.formula-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 18px; color: #fbbf24;
+  letter-spacing: .05em;
+  margin-bottom: 8px;
+}
+.formula-sub { font-size: 12px; color: #94a3b8; font-family: 'DM Mono', monospace; }
+
+/* ── Threshold table ── */
+.threshold-table { width:100%; border-collapse:collapse; margin: 14px 0; }
+.threshold-table th {
+  background: var(--surface2); padding: 9px 14px;
+  font-size: 12px; font-weight: 700; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--text-muted);
+  font-family: 'DM Mono', monospace; text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.threshold-table td {
+  padding: 9px 14px; font-size: 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.threshold-table tr:last-child td { border-bottom: none; }
+.badge-red   { background:var(--red-light);    color:var(--red);    font-weight:700; padding:2px 9px; border-radius:20px; font-size:13px; }
+.badge-yellow{ background:var(--yellow-light); color:var(--yellow); font-weight:700; padding:2px 9px; border-radius:20px; font-size:13px; }
+.badge-green { background:var(--green-light);  color:var(--green);  font-weight:700; padding:2px 9px; border-radius:20px; font-size:13px; }
+
+/* ── Step-by-step worked example ── */
+.step-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.step-item { display: flex; gap: 14px; align-items: flex-start; }
+.step-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--blue); color: #fff;
+  font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px;
+}
+.step-content { flex: 1; }
+.step-label { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.step-detail { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
+.step-calc {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 8px 14px; margin-top: 8px;
+  font-family: 'DM Mono', monospace; font-size: 13px; color: var(--navy);
+}
+
+/* ── Calculator ── */
+.calc-intro {
+  background: linear-gradient(135deg, #1e3a5f 0%, #1a2744 100%);
+  border-radius: var(--radius); padding: 20px 24px; margin-bottom: 24px;
+  display: flex; gap: 20px; align-items: center; flex-wrap: wrap;
+}
+.calc-intro-text { flex: 1; }
+.calc-intro-text h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.calc-intro-text p { font-size: 13px; color: #94a3b8; line-height: 1.6; }
+.expert-count-control {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+.expert-count-control label {
+  font-size: 12px; font-weight: 700; color: #94a3b8;
+  font-family: 'DM Mono', monospace; letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.expert-count-control input {
+  width: 64px; padding: 7px 10px;
+  background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.2);
+  border-radius: var(--radius-sm); color: #fff;
+  font-family: 'DM Mono', monospace; font-size: 18px; font-weight: 600;
+  text-align: center; outline: none;
+}
+.expert-count-control input:focus { border-color: #60a5fa; }
+
+/* Domain input grid */
+.domain-calc-grid { display: flex; flex-direction: column; gap: 10px; }
+.domain-row {
+  background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 12px 16px;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  transition: border-color .2s;
+}
+.domain-row:hover { border-color: #bfdbfe; }
+.domain-row.pass { border-color: #6ee7b7; background: #f0fdf9; }
+.domain-row.fail { border-color: #fca5a5; background: #fff5f5; }
+
+.d-num {
+  font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 600;
+  background: var(--navy); color: #fff; border-radius: 5px;
+  padding: 2px 7px; flex-shrink: 0;
+}
+.d-name { flex: 1; min-width: 140px; }
+.d-name-th { font-size: 14px; font-weight: 600; color: var(--navy); }
+.d-name-en { font-size: 11px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+
+.expert-inputs { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.expert-inputs label {
+  font-size: 11px; color: var(--text-muted); font-family: 'DM Mono', monospace;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+}
+.expert-inputs input {
+  width: 42px; height: 36px; text-align: center;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 600;
+  color: var(--text); background: #fff; outline: none;
+  transition: border-color .18s;
+}
+.expert-inputs input:focus { border-color: var(--blue); }
+.expert-inputs input.val-3, .expert-inputs input.val-4 { border-color: #6ee7b7; color: var(--green); background: #f0fdf9; }
+.expert-inputs input.val-1, .expert-inputs input.val-2 { border-color: #fca5a5; color: var(--red); background: #fff5f5; }
+
+.d-result {
+  display: flex; flex-direction: column; align-items: flex-end;
+  min-width: 80px; flex-shrink: 0;
+}
+.d-icvi-label { font-size: 10px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+.d-icvi-val {
+  font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 700;
+  color: var(--text-muted);
+}
+.d-icvi-val.pass { color: var(--green); }
+.d-icvi-val.fail { color: var(--red); }
+.d-icvi-val.warn { color: var(--yellow); }
+
+/* Result panel */
+.result-panel {
+  background: var(--navy); border-radius: var(--radius);
+  padding: 24px 28px; margin-top: 20px;
+  display: none;
+}
+.result-panel.show { display: block; }
+.result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+.result-card {
+  background: rgba(255,255,255,.07); border-radius: var(--radius-sm);
+  padding: 14px 16px; text-align: center;
+}
+.result-card-label { font-size: 11px; color: #64748b; font-family: 'DM Mono', monospace; letter-spacing:.06em; text-transform:uppercase; margin-bottom: 6px; }
+.result-card-val { font-family: 'DM Mono', monospace; font-size: 32px; font-weight: 600; line-height: 1; }
+.result-card-val.gold { color: #fbbf24; }
+.result-card-val.green { color: #34d399; }
+.result-card-val.red { color: #f87171; }
+.result-verdict {
+  border-radius: var(--radius-sm); padding: 14px 18px;
+  font-size: 15px; font-weight: 700; text-align: center; margin-bottom: 16px;
+}
+.result-verdict.pass { background: rgba(5,150,105,.2); color: #6ee7b7; }
+.result-verdict.fail { background: rgba(220,38,38,.2); color: #fca5a5; }
+.result-verdict.borderline { background: rgba(202,138,4,.2); color: #fde047; }
+
+.domain-result-list { display: flex; flex-direction: column; gap: 6px; }
+.domain-result-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; border-radius: var(--radius-sm);
+  background: rgba(255,255,255,.05);
+}
+.domain-result-row .dr-name { flex: 1; font-size: 13px; color: #cbd5e1; }
+.domain-result-row .dr-val {
+  font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 700;
+}
+.domain-result-row .dr-val.pass { color: #34d399; }
+.domain-result-row .dr-val.fail { color: #f87171; }
+.domain-result-row .dr-val.warn { color: #fde047; }
+.domain-result-row .dr-status {
+  font-size: 11px; font-family: 'DM Mono', monospace;
+  padding: 2px 8px; border-radius: 20px;
+}
+.dr-status.pass { background: rgba(5,150,105,.25); color: #6ee7b7; }
+.dr-status.fail { background: rgba(220,38,38,.25); color: #fca5a5; }
+.dr-status.warn { background: rgba(202,138,4,.25); color: #fde047; }
+
+/* Kappa box */
+.kappa-box {
+  background: var(--purple-light); border: 1.5px solid #a78bfa;
+  border-radius: var(--radius); padding: 16px 20px; margin-top: 16px;
+}
+.kappa-box h4 { font-size: 14px; font-weight: 700; color: var(--purple); margin-bottom: 6px; }
+.kappa-formula { font-family: 'DM Mono', monospace; font-size: 13px; color: #5b21b6; margin-bottom: 4px; }
+.kappa-val { font-family: 'DM Mono', monospace; font-size: 22px; font-weight: 700; color: var(--purple); }
+.kappa-interp { font-size: 13px; color: #6d28d9; margin-top: 4px; }
+
+/* Btn */
+.btn-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 20px; border-radius: var(--radius-sm);
+  font-family: 'Sarabun', sans-serif; font-size: 14px; font-weight: 600;
+  cursor: pointer; border: none; transition: all .18s;
+}
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: var(--navy-light); }
+.btn-purple { background: var(--purple); color: #fff; }
+.btn-purple:hover { background: #6d28d9; }
+.btn-ghost { background: var(--surface); color: var(--text-2); border: 1.5px solid var(--border); }
+.btn-ghost:hover { border-color: var(--text-muted); }
+
+/* Footer */
+.footer-card {
+  background: #fffbeb; border: 1px solid #fde68a;
+  border-top: none; border-radius: 0 0 var(--radius) var(--radius);
+  padding: 12px 24px;
+}
+.footer-text { font-size: 12.5px; color: #92400e; line-height: 1.5; }
+
+/* Tooltip */
+.tooltip { position: relative; display: inline-block; cursor: help; }
+.tooltip .tip-text {
+  display: none; position: absolute; bottom: 125%; left: 50%;
+  transform: translateX(-50%); background: #1e293b; color: #e2e8f0;
+  font-size: 12px; padding: 6px 10px; border-radius: 6px;
+  width: 200px; text-align: center; z-index: 10; line-height: 1.5;
+  font-family: 'Sarabun', sans-serif; font-weight: 400;
+}
+.tooltip:hover .tip-text { display: block; }
+
+@media (max-width: 560px) {
+  .panel-body { padding: 18px 16px; }
+  .result-grid { grid-template-columns: 1fr 1fr; }
+  .calc-intro { flex-direction: column; }
+  .expert-inputs input { width: 36px; height: 32px; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- Header -->
+<div class="hdr">
+  <div class="hdr-badge">Content Validity Index — Calculator & Guide</div>
+  <div class="hdr-title">วิธีคำนวณ CVI + เครื่องมือคำนวณ<br>สำหรับ RG-RST v1.0</div>
+  <div class="hdr-sub">I-CVI &nbsp;·&nbsp; S-CVI/Ave &nbsp;·&nbsp; Modified Kappa &nbsp;·&nbsp; Polit & Beck (2006)</div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('theory')">📖 ทฤษฎี CVI</button>
+  <button class="tab-btn" onclick="switchTab('example')">🔢 ตัวอย่างคำนวณ</button>
+  <button class="tab-btn" onclick="switchTab('calc')">🧮 คำนวณจริง</button>
+  <button class="tab-btn" onclick="switchTab('report')">📄 สรุปผล</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 1 : THEORY
+═══════════════════════════════════════════ -->
+<div id="tab-theory" class="panel active">
+<div class="panel-body">
+
+  <div class="sec-title">Content Validity คืออะไร?</div>
+
+  <div class="theory-card blue">
+    <h3>🎯 นิยาม</h3>
+    <p>Content Validity หมายถึง <strong>ความครอบคลุมและความเหมาะสม</strong> ของเนื้อหาใน instrument หนึ่งๆ กับ construct ที่ต้องการวัด ทำโดยให้ผู้เชี่ยวชาญ (subject matter expert) ประเมินว่าแต่ละ item <em>เกี่ยวข้องกับสิ่งที่ต้องการวัดมากน้อยเพียงใด</em></p>
+  </div>
+
+  <div class="theory-card purple">
+    <h3>📐 Content Validity Index (CVI) — ค่าที่ต้องรู้</h3>
+    <ul>
+      <li><strong>I-CVI</strong> (Item-level CVI) — ความตรงของ item แต่ละ item</li>
+      <li><strong>S-CVI/Ave</strong> (Scale-level CVI, averaging method) — ความตรงของ tool ทั้ง scale</li>
+      <li><strong>S-CVI/UA</strong> (Universal Agreement) — สัดส่วน item ที่ expert <em>ทุกคน</em> ให้คะแนน 3–4</li>
+    </ul>
+  </div>
+
+  <div class="sec-divider"></div>
+  <div class="sec-title">สูตรคำนวณ</div>
+
+  <div class="theory-card blue">
+    <h3>I-CVI (Item-level CVI)</h3>
+    <p>สำหรับ item หนึ่งๆ นับจำนวน expert ที่ให้คะแนน <strong>3 หรือ 4</strong> (relevant / highly relevant) แล้วหารด้วยจำนวน expert ทั้งหมด</p>
+    <div class="formula-block">
+      <div class="formula-text">I-CVI = n(3หรือ4) ÷ N</div>
+      <div class="formula-sub">n(3หรือ4) = จำนวน expert ที่ให้ 3 หรือ 4 &nbsp;·&nbsp; N = expert ทั้งหมด</div>
+    </div>
+    <p>เกณฑ์ผ่าน: <strong>I-CVI ≥ 0.78</strong> (สำหรับ expert ≥ 6 คน) หรือ <strong>≥ 0.80</strong> (3–5 คน)</p>
+  </div>
+
+  <div class="theory-card purple">
+    <h3>S-CVI/Ave (Scale-level CVI)</h3>
+    <p>เฉลี่ย I-CVI ของทุก item ใน scale</p>
+    <div class="formula-block">
+      <div class="formula-text">S-CVI/Ave = Σ(I-CVI) ÷ จำนวน item ทั้งหมด</div>
+    </div>
+    <p>เกณฑ์ผ่าน: <strong>S-CVI/Ave ≥ 0.90</strong></p>
+  </div>
+
+  <div class="theory-card green">
+    <h3>Modified Kappa (κ*) — ปรับ chance agreement</h3>
+    <p>เพราะ expert มีโอกาสให้ 3–4 ได้แบบ random (chance agreement) Modified Kappa ปรับตัวเลขนี้ออก</p>
+    <div class="formula-block">
+      <div class="formula-text">κ* = (I-CVI − Pc) ÷ (1 − Pc)</div>
+      <div class="formula-sub">Pc = [N! ÷ (A!(N−A)!)] × 0.5ᴺ &nbsp;·&nbsp; A = จำนวน expert ที่ให้ 3–4</div>
+    </div>
+    <table class="threshold-table" style="margin-top:12px">
+      <thead><tr><th>κ*</th><th>การตีความ</th><th>สถานะ</th></tr></thead>
+      <tbody>
+        <tr><td>.74 – 1.00</td><td>ความตรงเนื้อหาดีเยี่ยม</td><td><span class="badge-green">ผ่าน ✓</span></td></tr>
+        <tr><td>.60 – .73</td><td>ดี แต่ควรพิจารณาปรับปรุง</td><td><span class="badge-yellow">ปานกลาง</span></td></tr>
+        <tr><td>< .60</td><td>ต่ำ ควรแก้ไขหรือตัดออก</td><td><span class="badge-red">ไม่ผ่าน ✗</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="theory-card orange">
+    <h3>⚠️ ข้อควรรู้เรื่องจำนวน Expert</h3>
+    <ul>
+      <li>Lynn (1986): ต้องการอย่างน้อย <strong>3–10 คน</strong></li>
+      <li>Polit &amp; Beck (2006): แนะนำ <strong>5–10 คน</strong> เพื่อความน่าเชื่อถือ</li>
+      <li>ยิ่ง expert น้อย เกณฑ์ I-CVI ยิ่งต้องสูง (3 คน ต้องการ I-CVI = 1.00)</li>
+      <li>Expert ควรมีประสบการณ์ตรงด้าน RAGT หรือ neuro/cardio rehab ≥ 5 ปี</li>
+    </ul>
+  </div>
+
+  <div class="sec-divider"></div>
+  <div class="sec-title">เกณฑ์สรุป (Reference: Polit &amp; Beck, 2006)</div>
+  <table class="threshold-table">
+    <thead><tr><th>ค่า</th><th>เกณฑ์ผ่าน</th><th>หมายเหตุ</th></tr></thead>
+    <tbody>
+      <tr><td><strong>I-CVI</strong></td><td>≥ 0.78 (N≥6) / ≥ 0.80 (N=3–5)</td><td>ประเมิน item ต่อ item</td></tr>
+      <tr><td><strong>S-CVI/Ave</strong></td><td>≥ 0.90</td><td>ประเมิน scale ทั้งหมด</td></tr>
+      <tr><td><strong>Modified κ*</strong></td><td>≥ 0.74</td><td>ปรับ chance agreement แล้ว</td></tr>
+    </tbody>
+  </table>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 2 : WORKED EXAMPLE
+═══════════════════════════════════════════ -->
+<div id="tab-example" class="panel">
+<div class="panel-body">
+
+  <div class="sec-title">ตัวอย่างการคำนวณแบบ step-by-step</div>
+  <div class="theory-card blue">
+    <h3>โจทย์</h3>
+    <p>ส่งแบบฟอร์ม CVI ให้ expert <strong>5 คน</strong> ประเมิน item "แรงจูงใจและความร่วมมือ" (Domain 1)<br>
+    ได้คะแนนกลับมา: <strong>Expert A=4, B=3, C=4, D=2, E=4</strong></p>
+  </div>
+
+  <ol class="step-list">
+    <li class="step-item">
+      <span class="step-num">1</span>
+      <div class="step-content">
+        <div class="step-label">นับจำนวน expert ที่ให้คะแนน 3 หรือ 4</div>
+        <div class="step-detail">A=4 ✓, B=3 ✓, C=4 ✓, D=2 ✗, E=4 ✓ → ได้ 3 หรือ 4 จำนวน <strong>4 คน</strong></div>
+        <div class="step-calc">n(3หรือ4) = 4</div>
+      </div>
+    </li>
+    <li class="step-item">
+      <span class="step-num">2</span>
+      <div class="step-content">
+        <div class="step-label">คำนวณ I-CVI</div>
+        <div class="step-detail">หารด้วยจำนวน expert ทั้งหมด (N=5)</div>
+        <div class="step-calc">I-CVI = 4 ÷ 5 = <strong>0.80</strong></div>
+        <div class="step-detail" style="margin-top:6px">เทียบเกณฑ์: N=5 → ต้องการ ≥ 0.80 → <strong style="color:var(--green)">ผ่าน ✓</strong></div>
+      </div>
+    </li>
+    <li class="step-item">
+      <span class="step-num">3</span>
+      <div class="step-content">
+        <div class="step-label">คำนวณ Pc (chance agreement) สำหรับ Modified Kappa</div>
+        <div class="step-detail">A = 4 (expert ที่ให้ 3–4), N = 5 ใช้สูตร Binomial:</div>
+        <div class="step-calc">
+          Pc = C(5,4) × 0.5⁵<br>
+          = [5!÷(4!×1!)] × (1/32)<br>
+          = 5 × 0.03125 = <strong>0.156</strong>
+        </div>
+      </div>
+    </li>
+    <li class="step-item">
+      <span class="step-num">4</span>
+      <div class="step-content">
+        <div class="step-label">คำนวณ Modified Kappa (κ*)</div>
+        <div class="step-calc">
+          κ* = (I-CVI − Pc) ÷ (1 − Pc)<br>
+          = (0.80 − 0.156) ÷ (1 − 0.156)<br>
+          = 0.644 ÷ 0.844 = <strong>0.763</strong>
+        </div>
+        <div class="step-detail" style="margin-top:6px">เทียบเกณฑ์: κ* ≥ 0.74 → <strong style="color:var(--green)">ผ่าน ✓</strong> (ดีเยี่ยม)</div>
+      </div>
+    </li>
+    <li class="step-item">
+      <span class="step-num">5</span>
+      <div class="step-content">
+        <div class="step-label">คำนวณ S-CVI/Ave (ตัวอย่างสมมติ 3 items)</div>
+        <div class="step-detail">สมมติว่า tool มี 3 items ได้ I-CVI = 0.80, 0.90, 1.00</div>
+        <div class="step-calc">
+          S-CVI/Ave = (0.80 + 0.90 + 1.00) ÷ 3<br>
+          = 2.70 ÷ 3 = <strong>0.90</strong>
+        </div>
+        <div class="step-detail" style="margin-top:6px">เทียบเกณฑ์: S-CVI/Ave ≥ 0.90 → <strong style="color:var(--green)">ผ่านพอดี ✓</strong></div>
+      </div>
+    </li>
+  </ol>
+
+  <div class="sec-divider"></div>
+  <div class="sec-title">กรณี RG-RST — ระดับ Item คืออะไร?</div>
+  <div class="theory-card orange">
+    <h3>⚙️ ข้อตกลงสำคัญก่อนคำนวณ</h3>
+    <p>RG-RST มี 8 domains แต่ละ domain มี 4 ตัวเลือก (option 0–3)<br><br>
+    คุณสามารถเลือกนิยาม "item" ได้ 2 แบบ:</p>
+    <ul style="margin-top:8px">
+      <li><strong>แบบ A (Domain-level):</strong> ให้ expert ประเมิน 1 คะแนนต่อ 1 domain → 8 items รวม</li>
+      <li><strong>แบบ B (Option-level):</strong> ให้ expert ประเมิน 1 คะแนนต่อ 1 option → 32 items รวม (ละเอียดกว่า แต่ซับซ้อนกว่า)</li>
+    </ul>
+    <p style="margin-top:8px">แบบฟอร์มที่สร้างใช้ <strong>Option-level</strong> เพื่อข้อมูล qualitative ที่ละเอียดขึ้น แต่การรายงาน I-CVI ในงานวิจัยมักใช้ <strong>Domain-level</strong> (ง่ายกว่าและเป็นที่ยอมรับมากกว่า)</p>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 3 : CALCULATOR
+═══════════════════════════════════════════ -->
+<div id="tab-calc" class="panel">
+<div class="panel-body">
+
+  <div class="calc-intro">
+    <div class="calc-intro-text">
+      <h3>กรอกคะแนนจาก Expert แต่ละคน</h3>
+      <p>ใส่คะแนน 1–4 ที่ expert แต่ละคนให้สำหรับแต่ละ domain<br>ระบบจะคำนวณ I-CVI, S-CVI/Ave และ Modified Kappa ให้อัตโนมัติ</p>
+    </div>
+    <div class="expert-count-control">
+      <label>จำนวน<br>Expert</label>
+      <input type="number" id="expertCount" value="5" min="3" max="10" onchange="rebuildInputs()">
+    </div>
+  </div>
+
+  <div id="domainCalcGrid" class="domain-calc-grid"></div>
+
+  <div class="btn-row">
+    <button class="btn btn-purple" onclick="calculate()">🧮 คำนวณ CVI</button>
+    <button class="btn btn-ghost" onclick="clearAll()">↺ ล้างข้อมูล</button>
+    <button class="btn btn-ghost" onclick="fillDemo()">📋 ใส่ข้อมูลตัวอย่าง</button>
+  </div>
+
+  <!-- Result Panel -->
+  <div class="result-panel" id="resultPanel">
+    <div class="sec-title" style="color:#64748b;margin-bottom:16px">ผลการคำนวณ</div>
+    <div class="result-grid" id="resultSummary"></div>
+    <div class="result-verdict" id="resultVerdict"></div>
+    <div class="sec-title" style="color:#64748b;margin-bottom:10px">I-CVI รายหมวด</div>
+    <div class="domain-result-list" id="domainResultList"></div>
+    <div class="kappa-box" id="kappaBox" style="margin-top:16px"></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 4 : REPORT
+═══════════════════════════════════════════ -->
+<div id="tab-report" class="panel">
+<div class="panel-body">
+
+  <div class="sec-title">วิธีรายงานผล CVI ในงานวิจัย</div>
+
+  <div class="theory-card blue">
+    <h3>📝 ตัวอย่างข้อความรายงาน (Methods section)</h3>
+    <p id="reportText" style="line-height:1.9;font-size:14px">
+      [กรุณาคำนวณใน Tab "คำนวณจริง" ก่อน เพื่อให้ระบบสร้างข้อความรายงานให้อัตโนมัติ]
+    </p>
+  </div>
+
+  <div class="sec-divider"></div>
+  <div class="sec-title">Checklist การรายงาน CVI ที่สมบูรณ์</div>
+
+  <div class="theory-card green">
+    <h3>✅ ข้อมูลที่ต้องระบุในงานวิจัย</h3>
+    <ul>
+      <li>จำนวนและคุณสมบัติของ expert (วุฒิ, ประสบการณ์, สาขา)</li>
+      <li>วิธีการประเมิน (rating scale 1–4, Lynn criteria)</li>
+      <li>ค่า I-CVI ของแต่ละ item / domain</li>
+      <li>ค่า S-CVI/Ave ของ tool ทั้งหมด</li>
+      <li>Modified Kappa (κ*) เพื่อปรับ chance agreement</li>
+      <li>เกณฑ์ที่ใช้ (อ้างอิง Polit &amp; Beck, 2006 หรือ Lynn, 1986)</li>
+      <li>item ที่ต้องแก้ไข (ถ้ามี) และวิธีการแก้ไข</li>
+    </ul>
+  </div>
+
+  <div class="theory-card purple">
+    <h3>📚 References สำหรับระเบียบวิธี CVI</h3>
+    <ul style="line-height:2;">
+      <li>Lynn, M. R. (1986). Determination and quantification of content validity. <em>Nursing Research, 35</em>(6), 382–385.</li>
+      <li>Polit, D. F., &amp; Beck, C. T. (2006). The content validity index: Are you sure you know what's being reported? Critique and recommendations. <em>Research in Nursing &amp; Health, 29</em>(5), 489–497.</li>
+      <li>Polit, D. F., Beck, C. T., &amp; Owen, S. V. (2007). Is the CVI an acceptable indicator of content validity? Appraisal and recommendations. <em>Research in Nursing &amp; Health, 30</em>(4), 459–467.</li>
+    </ul>
+  </div>
+
+  <div class="sec-divider"></div>
+  <div class="sec-title">ขั้นตอนต่อจาก CVI</div>
+  <div class="theory-card orange">
+    <h3>🔄 Instrument Development Pathway สำหรับ RG-RST</h3>
+    <ol style="padding-left:20px;line-height:2;font-size:14px;color:var(--text-2)">
+      <li><strong>Content Validity</strong> (ขั้นนี้) — Expert review, I-CVI ≥ 0.80, S-CVI ≥ 0.90</li>
+      <li><strong>Face Validity</strong> — ทดสอบกับ PT ทั่วไป 5–10 คน ว่าเข้าใจ item ได้ถูกต้อง</li>
+      <li><strong>Pilot Testing</strong> — ทดลองใช้กับผู้ป่วย 10–20 ราย เก็บ item-level data</li>
+      <li><strong>Inter-rater Reliability</strong> — ICC ≥ 0.75 ระหว่าง PT 2 คน ประเมินผู้ป่วยคนเดียวกัน</li>
+      <li><strong>Criterion Validity</strong> — เปรียบ RG-RST score กับ actual session outcome (เช่น adverse events, session completion rate)</li>
+    </ol>
+  </div>
+
+</div>
+</div>
+
+<!-- Footer -->
+<div class="footer-card">
+  <div class="footer-text">
+    <strong>อ้างอิงเกณฑ์:</strong> Polit &amp; Beck (2006) — I-CVI ≥ 0.78 (N≥6) หรือ ≥ 0.80 (N=3–5), S-CVI/Ave ≥ 0.90, κ* ≥ 0.74 &nbsp;·&nbsp; RG-RST CVI Guide v1.0 &nbsp;·&nbsp; Prakosre, P. (2025)
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+const DOMAINS = [
+  { th: 'แรงจูงใจและความร่วมมือ',           en: 'Motivation & Engagement' },
+  { th: 'ROM ขาและข้อสะโพก/เข่า/ข้อเท้า',   en: 'Lower Limb Functional ROM' },
+  { th: 'การควบคุม Trunk',                   en: 'Trunk Control' },
+  { th: 'Motor Control / การประสานงานขา',    en: 'Motor Control' },
+  { th: 'Cardiopulmonary Endurance',          en: 'Cardiopulmonary Endurance' },
+  { th: 'Cognition & การสื่อสาร',            en: 'Cognition & Communication' },
+  { th: 'Medical Stability / Safety',        en: 'Medical Stability' },
+  { th: 'ความเข้ากันได้กับ Device',          en: 'Body & Device Compatibility' },
+];
+
+let numExperts = 5;
+let lastResults = null;
+
+function switchTab(id) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    const tabs = ['theory','example','calc','report'];
+    b.classList.toggle('active', tabs[i] === id);
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+function rebuildInputs() {
+  numExperts = parseInt(document.getElementById('expertCount').value) || 5;
+  numExperts = Math.max(3, Math.min(10, numExperts));
+  document.getElementById('expertCount').value = numExperts;
+
+  const grid = document.getElementById('domainCalcGrid');
+  grid.innerHTML = '';
+
+  DOMAINS.forEach((d, di) => {
+    const row = document.createElement('div');
+    row.className = 'domain-row';
+    row.id = 'drow-' + di;
+
+    let inputsHtml = '';
+    for (let e = 0; e < numExperts; e++) {
+      inputsHtml += `
+        <label>
+          E${e+1}
+          <input type="number" id="d${di}_e${e}" min="1" max="4"
+            placeholder="–" oninput="onInputChange(${di},${e},this)">
+        </label>`;
+    }
+
+    row.innerHTML = `
+      <span class="d-num">${String(di+1).padStart(2,'0')}</span>
+      <div class="d-name">
+        <div class="d-name-th">${d.th}</div>
+        <div class="d-name-en">${d.en}</div>
+      </div>
+      <div class="expert-inputs">${inputsHtml}</div>
+      <div class="d-result" id="dresult-${di}">
+        <div class="d-icvi-label">I-CVI</div>
+        <div class="d-icvi-val" id="dicvi-${di}">–</div>
+      </div>
+    `;
+    grid.appendChild(row);
+  });
+
+  document.getElementById('resultPanel').classList.remove('show');
+}
+
+function onInputChange(di, ei, el) {
+  const v = parseInt(el.value);
+  el.className = '';
+  if (v === 3 || v === 4) el.className = 'val-4';
+  else if (v === 1 || v === 2) el.className = 'val-2';
+
+  // live I-CVI for this domain
+  let count34 = 0, filled = 0;
+  for (let e = 0; e < numExperts; e++) {
+    const inp = document.getElementById(`d${di}_e${e}`);
+    const val = parseInt(inp.value);
+    if (!isNaN(val) && val >= 1 && val <= 4) { filled++; if (val >= 3) count34++; }
+  }
+  if (filled === numExperts) {
+    const icvi = count34 / numExperts;
+    const el2 = document.getElementById('dicvi-' + di);
+    el2.textContent = icvi.toFixed(2);
+    const threshold = numExperts >= 6 ? 0.78 : 0.80;
+    if (icvi >= threshold) { el2.className = 'd-icvi-val pass'; document.getElementById('drow-'+di).className = 'domain-row pass'; }
+    else { el2.className = 'd-icvi-val fail'; document.getElementById('drow-'+di).className = 'domain-row fail'; }
+  }
+}
+
+function calcPc(N, A) {
+  // P(chance) = C(N,A) * 0.5^N
+  function fact(n) { let r=1; for(let i=2;i<=n;i++) r*=i; return r; }
+  const comb = fact(N) / (fact(A) * fact(N - A));
+  return comb * Math.pow(0.5, N);
+}
+
+function calculate() {
+  const threshold = numExperts >= 6 ? 0.78 : 0.80;
+  let icvis = [];
+  let allFilled = true;
+
+  for (let di = 0; di < DOMAINS.length; di++) {
+    let count34 = 0, filled = 0;
+    for (let e = 0; e < numExperts; e++) {
+      const inp = document.getElementById(`d${di}_e${e}`);
+      const val = parseInt(inp.value);
+      if (!isNaN(val) && val >= 1 && val <= 4) { filled++; if (val >= 3) count34++; }
+    }
+    if (filled < numExperts) { allFilled = false; }
+    const icvi = filled > 0 ? count34 / numExperts : null;
+    icvis.push({ icvi, count34, filled });
+  }
+
+  if (!allFilled) {
+    alert('กรุณากรอกคะแนนให้ครบทุก domain และทุก expert ก่อนคำนวณ');
+    return;
+  }
+
+  const validIcvis = icvis.map(x => x.icvi).filter(v => v !== null);
+  const scviAve = validIcvis.reduce((a,b) => a+b, 0) / validIcvis.length;
+  const passCount = validIcvis.filter(v => v >= threshold).length;
+
+  // Modified Kappa (average across domains)
+  let kappaVals = [];
+  icvis.forEach(({ icvi, count34 }) => {
+    if (icvi !== null) {
+      const pc = calcPc(numExperts, count34);
+      const kappa = pc < 1 ? (icvi - pc) / (1 - pc) : 1;
+      kappaVals.push({ kappa, pc, count34, icvi });
+    }
+  });
+  const avgKappa = kappaVals.reduce((a,b) => a + b.kappa, 0) / kappaVals.length;
+
+  lastResults = { icvis, scviAve, passCount, threshold, avgKappa, kappaVals };
+  renderResults(lastResults);
+  updateReportText(lastResults);
+}
+
+function renderResults({ icvis, scviAve, passCount, threshold, avgKappa, kappaVals }) {
+  const panel = document.getElementById('resultPanel');
+  panel.classList.add('show');
+
+  // Summary cards
+  const scviClass = scviAve >= 0.90 ? 'green' : scviAve >= 0.80 ? 'gold' : 'red';
+  const kappaClass = avgKappa >= 0.74 ? 'green' : avgKappa >= 0.60 ? 'gold' : 'red';
+  document.getElementById('resultSummary').innerHTML = `
+    <div class="result-card">
+      <div class="result-card-label">S-CVI/Ave</div>
+      <div class="result-card-val ${scviClass}">${scviAve.toFixed(3)}</div>
+    </div>
+    <div class="result-card">
+      <div class="result-card-label">Modified κ*</div>
+      <div class="result-card-val ${kappaClass}">${avgKappa.toFixed(3)}</div>
+    </div>
+    <div class="result-card">
+      <div class="result-card-label">Item ผ่าน / ทั้งหมด</div>
+      <div class="result-card-val gold">${passCount} / ${icvis.length}</div>
+    </div>
+  `;
+
+  // Verdict
+  const v = document.getElementById('resultVerdict');
+  if (scviAve >= 0.90 && avgKappa >= 0.74 && passCount === icvis.length) {
+    v.className = 'result-verdict pass';
+    v.textContent = '✅ RG-RST ผ่านเกณฑ์ Content Validity — พร้อมใช้งานทางคลินิก';
+  } else if (scviAve >= 0.80 && passCount >= icvis.length - 2) {
+    v.className = 'result-verdict borderline';
+    v.textContent = '⚠️ ผ่านเกณฑ์บางส่วน — ควรปรับปรุง item ที่มี I-CVI ต่ำก่อน resubmit';
+  } else {
+    v.className = 'result-verdict fail';
+    v.textContent = '❌ ไม่ผ่านเกณฑ์ — ต้องปรับปรุงเนื้อหา tool อย่างมีนัยสำคัญ';
+  }
+
+  // Domain list
+  const list = document.getElementById('domainResultList');
+  list.innerHTML = '';
+  icvis.forEach(({ icvi }, di) => {
+    const cls = icvi >= threshold ? 'pass' : icvi >= 0.60 ? 'warn' : 'fail';
+    const label = icvi >= threshold ? 'ผ่าน ✓' : icvi >= 0.60 ? 'ปานกลาง' : 'ไม่ผ่าน ✗';
+    const kp = kappaVals[di];
+    list.innerHTML += `
+      <div class="domain-result-row">
+        <span style="font-family:'DM Mono',monospace;font-size:11px;color:#475569;flex-shrink:0">${String(di+1).padStart(2,'0')}</span>
+        <span class="dr-name">${DOMAINS[di].th}</span>
+        <span class="dr-val ${cls}">I-CVI ${icvi.toFixed(2)}</span>
+        <span class="dr-val ${kp.kappa >= 0.74 ? 'pass' : kp.kappa >= 0.60 ? 'warn' : 'fail'}" style="font-size:12px;">κ* ${kp.kappa.toFixed(2)}</span>
+        <span class="dr-status ${cls}">${label}</span>
+      </div>
+    `;
+  });
+
+  // Kappa explanation
+  document.getElementById('kappaBox').innerHTML = `
+    <h4>Modified Kappa (κ*) เฉลี่ย — การตีความ</h4>
+    <div class="kappa-val">${avgKappa.toFixed(3)}</div>
+    <div class="kappa-interp">${avgKappa >= 0.74 ? '✅ ความตรงเนื้อหาดีเยี่ยม — ปรับ chance agreement แล้ว' : avgKappa >= 0.60 ? '⚠️ ดี แต่ควรพิจารณาปรับปรุง item ที่มี κ* ต่ำ' : '❌ ต่ำกว่าเกณฑ์ — ควรทบทวน item อย่างจริงจัง'}</div>
+    <div class="kappa-formula" style="margin-top:8px">κ* = (I-CVI − Pc) ÷ (1 − Pc) &nbsp;·&nbsp; เฉลี่ยจาก ${icvis.length} domains</div>
+  `;
+}
+
+function updateReportText({ icvis, scviAve, passCount, threshold, avgKappa }) {
+  const N = numExperts;
+  const domainLines = icvis.map(({ icvi }, di) =>
+    `Domain ${di+1} (${DOMAINS[di].en}) I-CVI = ${icvi.toFixed(2)}`
+  ).join(', ');
+
+  document.getElementById('reportText').innerHTML = `
+    The content validity of the Robot Gait Readiness Scoring Tool (RG-RST) was established through expert review by ${N} qualified physical therapists with expertise in neurological and/or cardiopulmonary rehabilitation. Each domain was rated on a 4-point relevance scale (1 = not relevant, 2 = somewhat relevant, 3 = quite relevant, 4 = highly relevant) following the method described by Lynn (1986) and Polit and Beck (2006).
+    <br><br>
+    Item-level CVI (I-CVI) was calculated for each domain: ${domainLines}. The Scale-level CVI (S-CVI/Ave) was <strong>${scviAve.toFixed(3)}</strong> (criterion ≥ 0.90). Modified kappa (κ*) was calculated to adjust for chance agreement, yielding a mean κ* of <strong>${avgKappa.toFixed(3)}</strong> (criterion ≥ 0.74), indicating ${avgKappa >= 0.74 ? 'excellent' : avgKappa >= 0.60 ? 'good' : 'fair'} content validity. ${passCount === icvis.length ? 'All domains met the I-CVI criterion.' : `${icvis.length - passCount} domain(s) did not meet the I-CVI threshold and were revised accordingly.`}
+  `;
+}
+
+function clearAll() {
+  for (let di = 0; di < DOMAINS.length; di++) {
+    for (let e = 0; e < numExperts; e++) {
+      const inp = document.getElementById(`d${di}_e${e}`);
+      if (inp) { inp.value = ''; inp.className = ''; }
+    }
+    const badge = document.getElementById('dicvi-' + di);
+    if (badge) { badge.textContent = '–'; badge.className = 'd-icvi-val'; }
+    const row = document.getElementById('drow-' + di);
+    if (row) row.className = 'domain-row';
+  }
+  document.getElementById('resultPanel').classList.remove('show');
+}
+
+function fillDemo() {
+  // Demo: mostly 3–4 with one 2 per domain to make it realistic
+  const demo = [
+    [4,3,4,3,4],
+    [4,4,4,3,4],
+    [4,3,3,4,4],
+    [3,4,4,4,3],
+    [4,4,3,4,4],
+    [4,4,4,3,4],
+    [4,4,4,4,3],
+    [3,4,4,4,4],
+  ];
+  // Adjust for numExperts
+  for (let di = 0; di < DOMAINS.length; di++) {
+    for (let e = 0; e < numExperts; e++) {
+      const inp = document.getElementById(`d${di}_e${e}`);
+      if (inp) {
+        const v = demo[di][e] || 4;
+        inp.value = v;
+        inp.className = v >= 3 ? 'val-4' : 'val-2';
+        onInputChange(di, e, inp);
+      }
+    }
+  }
+}
+
+// Initialize
+rebuildInputs();
+</script>
+</body>
+</html>
